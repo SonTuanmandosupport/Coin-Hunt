@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://80x7my75mvml"]
+
+[ext_resource type="PackedScene" uid="uid://casfdb0klqvh1" path="res://Assets/Models/WorldBlock.glb" id="1_dpxgn"]
+
+[node name="WorldBlock" unique_id=990844839 instance=ExtResource("1_dpxgn")]
+
+[node name="Blockshort" parent="." index="1" unique_id=1880688012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.950756, 0, 0)
+
+[node name="Cornor" parent="." index="2" unique_id=1898780783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.135511, 0, 2.5347326)
+
+[node name="RampBottom" parent="." index="4" unique_id=1024724695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1018648, 0, 0)

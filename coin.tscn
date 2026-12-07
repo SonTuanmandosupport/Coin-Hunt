@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bypoi68pncjnj"]
+
+[ext_resource type="Script" uid="uid://cxnll8xtwex5g" path="res://coin.gd" id="1_d5gmh"]
+[ext_resource type="ArrayMesh" uid="uid://dvjfdf50yy25x" path="res://Assets/Models/new_coin.res" id="2_0t63x"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ihfcg"]
+albedo_color = Color(0.8417359, 0.69287395, 0.1511716, 1)
+metallic = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3owqy"]
+height = 0.15
+radius = 0.3
+
+[node name="Coin" type="Area3D" unique_id=1659769269]
+script = ExtResource("1_d5gmh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=669724209]
+transform = Transform3D(-0.30181104, 0, 0, 0, -4.599674e-09, -0.3476104, 0, 0.105228275, -1.5194534e-08, -0.0013767481, -0.00114429, -0.026239455)
+mesh = ExtResource("2_0t63x")
+surface_material_override/0 = SubResource("StandardMaterial3D_ihfcg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=463879016]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_3owqy")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
