@@ -18,13 +18,13 @@ func show_goal_message() -> void:
 	row.position = Vector2(36, 22)
 	row.add_theme_constant_override("separation", 8)
 	add_child(row)
-	row.add_child(_txt("Da du", font, col))
+	row.add_child(_txt("Đã đủ", font, col))
 	var coin := $TextureRect.duplicate() as TextureRect # anh xu co san trong HUD
 	coin.show()
 	coin.custom_minimum_size = Vector2(70, 70)
 	coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(coin)
-	row.add_child(_txt("hay ve dich!", font, col))
+	row.add_child(_txt("Hãy về đích!", font, col))
 
 func _txt(text: String, font: Font, col: Color) -> Label:
 	var l := Label.new()
