@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bypoi68pncjnj"]
 
 [ext_resource type="Script" uid="uid://cxnll8xtwex5g" path="res://coin.gd" id="1_d5gmh"]
-[ext_resource type="ArrayMesh" uid="uid://dvjfdf50yy25x" path="res://Assets/Models/new_coin.res" id="2_0t63x"]
+[ext_resource type="ArrayMesh" uid="uid://d2d5uo4j0s7uk" path="res://Assets/Models/new_coin.res" id="2_0t63x"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ihfcg"]
 albedo_color = Color(0.8417359, 0.69287395, 0.1511716, 1)
@@ -11,7 +11,45 @@ metallic = 1.0
 height = 0.15
 radius = 0.3
 
+[sub_resource type="Animation" id="Animation_0t63x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.0013767481, -0.00114429, -0.026239455)]
+}
+
+[sub_resource type="Animation" id="Animation_v7riw"]
+resource_name = "bounce"
+length = 0.31
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.0013767481, -0.00114429, -0.026239455), Vector3(-0.001, 1.2, -0.026), Vector3(-0.001, 0.5, -0.026)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pdq0q"]
+_data = {
+&"RESET": SubResource("Animation_0t63x"),
+&"bounce": SubResource("Animation_v7riw")
+}
+
 [node name="Coin" type="Area3D" unique_id=1659769269]
+collision_layer = 4
 script = ExtResource("1_d5gmh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=669724209]
@@ -23,4 +61,8 @@ surface_material_override/0 = SubResource("StandardMaterial3D_ihfcg")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 shape = SubResource("CylinderShape3D_3owqy")
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1940064207]
+libraries/ = SubResource("AnimationLibrary_pdq0q")
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
