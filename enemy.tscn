@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemy.gd" id="1_enemy_script"]
+[ext_resource type="PackedScene" uid="uid://b4hk7y0xaeoci" path="res://Assets/Models/enemy.glb" id="2_enemy_model"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
+radius = 1.05
+height = 4.5
+
+[node name="Enemy" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_enemy_script")
+
+[node name="EnemyModel" parent="." instance=ExtResource("2_enemy_model")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+shape = SubResource("CapsuleShape3D_enemy")

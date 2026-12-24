@@ -16,6 +16,8 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node3D) -> void:
 	Global.coins += 1
 	hud.get_node("CoinsLabel").text = str(Global.coins)
+	if Global.coins >= Global.NUMS_COIN_TO_WIN:
+		hud.show_goal_message()
 	print(Global.coins)
 	set_collision_layer_value(3, false)
 	set_collision_mask_value(1, false)
