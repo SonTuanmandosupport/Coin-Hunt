@@ -24,7 +24,7 @@ func show_goal_message() -> void:
 	coin.custom_minimum_size = Vector2(70, 70)
 	coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(coin)
-	row.add_child(_txt("Hãy về đích!", font, col))
+	row.add_child(_txt("!!  Hãy về đích!", font, col))
 
 func _txt(text: String, font: Font, col: Color) -> Label:
 	var l := Label.new()
