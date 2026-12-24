@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c8goeme08khb1"]
 
+[ext_resource type="PackedScene" uid="uid://bhaf5xwmallia" path="res://Block.tscn" id="1_3hls8"]
 [ext_resource type="Script" uid="uid://capfs3hd7id45" path="res://level_1.gd" id="1_5hph3"]
 [ext_resource type="PackedScene" uid="uid://cb0gw3yf6krsl" path="res://peterson.tscn" id="1_hbghi"]
 [ext_resource type="MeshLibrary" uid="uid://n30y6rc37k5e" path="res://Resources/worldblock-v1.res" id="4_rka8t"]
@@ -7,8 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://rr0h1ivwtpe0" path="res://hud.tscn" id="6_5hph3"]
 [ext_resource type="PackedScene" path="res://enemy.tscn" id="7_enemy"]
 [ext_resource type="PackedScene" path="res://game_ui.tscn" id="8_ui"]
-[ext_resource type="Script" path="res://goal.gd" id="9_goal"]
-[ext_resource type="PackedScene" uid="uid://bhaf5xwmallia" path="res://Block.tscn" id="1_3hls8"]
+[ext_resource type="Script" uid="uid://bjfnlg0arkuob" path="res://goal.gd" id="9_goal"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5hph3"]
 sky_top_color = Color(0.1119402, 0.46957928, 0.7248038, 1)
@@ -466,7 +466,7 @@ hud = NodePath("../../HUD")
 
 [node name="HUD" parent="." unique_id=973367993 instance=ExtResource("6_5hph3")]
 
-[node name="GoalBlock" parent="." instance=ExtResource("1_3hls8")]
+[node name="GoalBlock" parent="." unique_id=1575131264 instance=ExtResource("1_3hls8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -247, 16, 15)
 script = ExtResource("9_goal")
 

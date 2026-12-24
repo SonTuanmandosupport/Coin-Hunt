@@ -12,6 +12,7 @@ func _ready() -> void:
 	layer = 10
 	Global.ended = false
 	Global.coins = 0
+	Global.set_mode("menu")
 	Global.game_over.connect(_show_end.bind(false))
 	Global.game_won.connect(_show_end.bind(true))
 	_show_start()
@@ -103,7 +104,7 @@ func _show_start() -> void:
 	mid.add_theme_constant_override("separation", 30)
 	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(mid)
-	mid.add_child(_label("Thu thap %d xu de thang!\nTranh Quy Vuong va dung roi xuong vuc." % Global.NUMS_COIN_TO_WIN, 28, Color.WHITE, Color.BLACK))
+	mid.add_child(_label("Thu thập %d xu để thắng!\nTránh Quỷ Vương và đừng rơi xuống vực." % Global.NUMS_COIN_TO_WIN, 28, Color.WHITE, Color.BLACK))
 	var play := _button("PLAY", _start_game)
 	mid.add_child(play)
 	row.add_child(_model_view(ENEMY, &"Idle", true))
@@ -113,6 +114,7 @@ func _start_game() -> void:
 	overlay.queue_free()
 	overlay = null
 	get_tree().paused = false
+	Global.set_mode("game")
 
 
 func _show_end(won: bool) -> void:

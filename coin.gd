@@ -15,6 +15,7 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	Global.coins += 1
+	Global.sfx("Coin")
 	hud.get_node("CoinsLabel").text = str(Global.coins)
 	if Global.coins >= Global.NUMS_COIN_TO_WIN:
 		hud.show_goal_message()

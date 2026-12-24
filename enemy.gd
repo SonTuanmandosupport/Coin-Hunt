@@ -38,6 +38,9 @@ func _physics_process(delta: float) -> void:
 	if target == null or not is_instance_valid(target):
 		return
 	hover_time += delta
+	if Global.mode == "game":
+		var dist := global_position.distance_to(target.global_position) if target else 999.0
+		Global.set_enemy_near(dist < (15.0 if Global.enemy_near else 13.0))
 	# Bay sát mặt đất: đích là chân của Peterson
 	var goal := target.global_position + Vector3(0.0, -0.5 + 0.3 + sin(hover_time * bob_frequency) * bob_amplitude, 0.0)
 	var to_goal := goal - global_position
@@ -70,6 +73,9 @@ func _physics_process(delta: float) -> void:
 		enemy_model.global_rotation.y = lerp_angle(enemy_model.global_rotation.y, atan2(-flat.x, -flat.z), 6.0 * delta)
 
 func _catch() -> void:
+	if Global.ended:
+		return
+	Global.sfx("Die")
 	Global.lose()
 	return
 	if target.has_method("respawn"):
